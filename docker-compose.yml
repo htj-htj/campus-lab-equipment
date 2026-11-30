@@ -1,0 +1,35 @@
+# 一键启动 MySQL8 + Tomcat9 应用（需要 Docker Desktop / Docker Engine）
+# 使用：复制 .env.example 为 .env 并修改口令，然后 docker compose up -d --build
+services:
+  db:
+    image: mysql:8.0
+    container_name: campus-lab-db
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-123456}
+      TZ: Asia/Shanghai
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - ./sql/campus_lab_exp5.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - campus_lab_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-123456}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    container_name: campus-lab-app
+    ports:
+      - "${APP_PORT:-8082}:8080"
+    environment:
+      DB_URL: jdbc:mysql://db:3306/campus_lab_exp5?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+      DB_USER: root
+      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD:-123456}
+      TZ: Asia/Shanghai
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  campus_lab_db_data:
