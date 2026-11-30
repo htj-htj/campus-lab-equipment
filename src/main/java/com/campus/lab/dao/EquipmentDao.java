@@ -1,0 +1,85 @@
+package com.campus.lab.dao;
+
+import com.campus.lab.entity.Equipment;
+import com.campus.lab.util.DBUtil;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * 设备数据访问层：只负责 SQL，不处理业务规则。
+ */
+public class EquipmentDao {
+
+    /** 查询全部设备，按 id 倒序（最新录入的排在最前）。 */
+    public List<Equipment> findAll() throws SQLException {
+        Connection conn = null;
+        Statement st = null;
+        ResultSet rs = null;
+        try {
+            conn = DBUtil.getConnection();
+            st = conn.createStatement();
+            rs = st.executeQuery("SELECT id, eq_name, model, lab_name, status, purchase_date, remark " +
+                                 "FROM t_equipment ORDER BY id DESC");
+            List<Equipment> list = new ArrayList<>();
+            while (rs.next()) {
+                list.add(map(rs));
+            }
+            return list;
+        } finally {
+            DBUtil.close(rs, st, conn);
+        }
+    }
+
+    /**
+     * 新增设备并回填自增主键。
+     * @return 新记录 id
+     */
+    public int insert(Equipment e) throws SQLException {
+        Connection conn = null;
+        PreparedStatement ps = null;
+        ResultSet keys = null;
+        try {
+            conn = DBUtil.getConnection();
+            ps = conn.prepareStatement(
+                    "INSERT INTO t_equipment (eq_name, model, lab_name, status, purchase_date, remark) " +
+                    "VALUES (?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
+            ps.setString(1, e.getEqName());
+            ps.setString(2, e.getModel());
+            ps.setString(3, e.getLabName());
+            ps.setString(4, e.getStatus());
+            ps.setString(5, e.getPurchaseDate());
+            ps.setString(6, e.getRemark());
+            ps.executeUpdate();
+
+            keys = ps.getGeneratedKeys();
+            int id = 0;
+            if (keys.next()) {
+                id = keys.getInt(1);
+                e.setId(id);
+            }
+            return id;
+        } finally {
+            DBUtil.close(keys, ps, conn);
+        }
+    }
+
+    /** ResultSet → 实体，集中处理字段名与空值。 */
+    private Equipment map(ResultSet rs) throws SQLException {
+        Equipment e = new Equipment();
+        e.setId(rs.getInt("id"));
+        e.setEqName(rs.getString("eq_name"));
+        e.setModel(rs.getString("model"));
+        e.setLabName(rs.getString("lab_name"));
+        e.setStatus(rs.getString("status"));
+        java.sql.Date d = rs.getDate("purchase_date");
+        e.setPurchaseDate(d == null ? null : d.toString());
+        e.setRemark(rs.getString("remark"));
+        return e;
+    }
+}
