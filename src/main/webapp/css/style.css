@@ -45,3 +45,41 @@ button.btn-primary:hover { background:#1a68d0; }
 .badge-ok { background:#e6f7ec; color:#27ae60; }
 .badge-warn { background:#fef6e4; color:#d35400; }
 .badge-bad { background:#fdecea; color:#c0392b; }
+
+/* ===== 实验五：登录、借用闭环相关样式 ===== */
+.nav-user { font-size:13px; color:#dfe6ee; margin-right:12px; }
+.success-msg { background:#e6f7ec; color:#1e8449; padding:10px; border-radius:4px; margin-bottom:12px; font-size:13px; }
+.text-muted { color:#aaa; font-size:13px; }
+
+.btn-sm {
+    display:inline-block; padding:4px 12px; background:#2c7be5; color:#fff;
+    border:none; border-radius:4px; font-size:12px; cursor:pointer; text-decoration:none;
+}
+.btn-sm:hover { background:#1a68d0; }
+.btn-sm-warn { background:#e67e22; }
+.btn-sm-warn:hover { background:#ca6a12; }
+.inline-form { display:inline; }
+
+.info-card {
+    background:#fff; border:1px solid #e5e9f0; border-radius:6px;
+    padding:16px 20px; margin-bottom:18px; font-size:14px; line-height:1.9;
+}
+.rule-box {
+    background:#f8fafb; border-left:3px solid #2c7be5; padding:10px 14px;
+    margin:14px 0; font-size:13px; color:#555; line-height:1.8;
+}
+
+.login-body {
+    display:flex; align-items:center; justify-content:center;
+    min-height:100vh; background:linear-gradient(135deg,#2c3e50,#4a6580);
+}
+.login-card {
+    width:380px; background:#fff; border-radius:10px; padding:32px 34px;
+    box-shadow:0 12px 32px rgba(0,0,0,.25);
+}
+.login-card h1 { font-size:20px; color:#2c3e50; text-align:center; margin-bottom:6px; }
+.login-sub { text-align:center; color:#8a97a5; font-size:13px; margin-bottom:22px; }
+.login-hint {
+    margin-top:20px; padding-top:14px; border-top:1px dashed #e0e5ec;
+    font-size:12px; color:#8a97a5; line-height:1.8;
+}

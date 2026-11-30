@@ -22,6 +22,15 @@ public class EquipmentService {
         }
     }
 
+    /** 按主键查询设备，借用表单使用。 */
+    public Equipment getById(int id) {
+        try {
+            return equipmentDao.findById(id);
+        } catch (SQLException e) {
+            throw new BusinessException("查询设备失败", e);
+        }
+    }
+
     /**
      * 新增设备。
      * 人工审查点：AI 初版把 status 直接取表单值，表单不传时为 null，

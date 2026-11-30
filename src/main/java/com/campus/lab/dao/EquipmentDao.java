@@ -69,6 +69,19 @@ public class EquipmentDao {
         }
     }
 
+    /** 按主键查询单台设备，供借用表单回显与状态校验。 */
+    public Equipment findById(int id) throws SQLException {
+        String sql = "SELECT id, eq_name, model, lab_name, status, purchase_date, remark " +
+                     "FROM t_equipment WHERE id = ?";
+        try (Connection conn = DBUtil.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? map(rs) : null;
+            }
+        }
+    }
+
     /** ResultSet → 实体，集中处理字段名与空值。 */
     private Equipment map(ResultSet rs) throws SQLException {
         Equipment e = new Equipment();

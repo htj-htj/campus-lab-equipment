@@ -7,10 +7,10 @@
 
     <groupId>com.campus</groupId>
     <artifactId>campus-lab-equipment</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <packaging>war</packaging>
-    <name>Campus Lab Equipment Borrowing - Experiment 4 MVP</name>
-    <description>JavaEE8 + Tomcat9 + JDK8 + MySQL8 —— 实验四：AI辅助编程入门与个人项目初始MVP</description>
+    <name>Campus Lab Equipment Borrowing</name>
+    <description>JavaEE8 + Tomcat9 + JDK8/11 + MySQL8 —— 校园实验室设备借用系统（实验五核心业务闭环）</description>
 
     <!-- 统一技术基线：JavaEE8 / javax.* / Tomcat9 兼容（禁止 jakarta.* / Tomcat10+） -->
     <properties>
@@ -56,7 +56,7 @@
     </dependencies>
 
     <build>
-        <finalName>lab-equipment-exp4</finalName>
+        <finalName>campus-lab-equipment</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

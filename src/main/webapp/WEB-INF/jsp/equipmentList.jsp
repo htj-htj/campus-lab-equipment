@@ -4,14 +4,26 @@
 <html>
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>设备列表 - 校园实验室设备借用系统</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 <nav class="navbar">
-    <div class="brand">校园实验室设备借用系统 · MVP</div>
+    <div class="brand">校园实验室设备借用系统</div>
     <div class="nav-right">
-        <a href="${pageContext.request.contextPath}/equipment?action=add" class="btn-link">+ 新增设备</a>
+        <span class="nav-user">
+            <c:out value="${sessionScope.loginUser.realName}"/>
+            <c:choose>
+                <c:when test="${sessionScope.loginUser.role == 'admin'}">（管理员）</c:when>
+                <c:otherwise>（学生）</c:otherwise>
+            </c:choose>
+        </span>
+        <a href="${pageContext.request.contextPath}/borrow" class="btn-link">借用记录</a>
+        <c:if test="${sessionScope.loginUser.role == 'admin'}">
+            <a href="${pageContext.request.contextPath}/equipment?action=add" class="btn-link">+ 新增设备</a>
+        </c:if>
+        <a href="${pageContext.request.contextPath}/logout" class="btn-link">退出</a>
     </div>
 </nav>
 
@@ -21,19 +33,22 @@
     <c:if test="${not empty error}">
         <div class="error-msg">${error}</div>
     </c:if>
+    <c:if test="${param.msg == 'added'}">
+        <div class="success-msg">设备新增成功。</div>
+    </c:if>
 
     <table class="data-table">
         <thead>
         <tr>
             <th>ID</th><th>设备名称</th><th>型号</th><th>所属实验室</th>
-            <th>状态</th><th>购置日期</th><th>备注</th>
+            <th>状态</th><th>购置日期</th><th>备注</th><th>操作</th>
         </tr>
         </thead>
         <tbody>
         <c:forEach items="${equipmentList}" var="e">
             <tr>
                 <td>${e.id}</td>
-                <td>${e.eqName}</td>
+                <td><c:out value="${e.eqName}"/></td>
                 <td><c:out value="${e.model}" default="-"/></td>
                 <td><c:out value="${e.labName}" default="未分配"/></td>
                 <td>
@@ -52,10 +67,19 @@
                 </td>
                 <td><c:out value="${e.purchaseDate}" default="-"/></td>
                 <td><c:out value="${e.remark}" default="-"/></td>
+                <td>
+                    <c:choose>
+                        <c:when test="${e.status == 'available'}">
+                            <a class="btn-sm"
+                               href="${pageContext.request.contextPath}/borrow?action=form&equipmentId=${e.id}">借用</a>
+                        </c:when>
+                        <c:otherwise><span class="text-muted">不可借</span></c:otherwise>
+                    </c:choose>
+                </td>
             </tr>
         </c:forEach>
         <c:if test="${empty equipmentList}">
-            <tr><td colspan="7" style="text-align:center;color:#999">暂无设备数据</td></tr>
+            <tr><td colspan="8" style="text-align:center;color:#999">暂无设备数据</td></tr>
         </c:if>
         </tbody>
     </table>
