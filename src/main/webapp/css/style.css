@@ -1,0 +1,47 @@
+/* ===== 实验四 MVP 样式 —— 简洁统一样式，与分层结构无关 ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; background:#f4f6fa; color:#333; }
+
+/* Navbar */
+.navbar {
+    background: linear-gradient(90deg,#2c3e50,#34495e);
+    color:#fff; padding:12px 24px;
+    display:flex; justify-content:space-between; align-items:center;
+}
+.navbar .brand { font-size:18px; font-weight:bold; }
+.btn-link { color:#fff; text-decoration:none; margin-left:12px; font-size:14px; }
+.btn-link:hover { text-decoration:underline; }
+
+/* Forms */
+.form-row { margin-bottom:14px; }
+.form-row label { display:block; margin-bottom:4px; font-size:13px; color:#555; }
+.form-row input[type=text], .form-row input[type=date], .form-row textarea {
+    width:100%; padding:8px 10px; border:1px solid #d0d5dd; border-radius:4px; font-size:14px;
+    font-family: inherit;
+}
+.form-row input:focus, .form-row textarea:focus { outline:none; border-color:#4a90e2; }
+
+button.btn-primary {
+    width:100%; padding:10px; background:#2c7be5; color:#fff; border:none; border-radius:4px;
+    cursor:pointer; font-size:15px; margin-top:10px;
+}
+button.btn-primary:hover { background:#1a68d0; }
+
+.error-msg { background:#fdecea; color:#c0392b; padding:10px; border-radius:4px; margin-bottom:12px; font-size:13px; }
+
+/* Container */
+.container { max-width:1100px; margin:24px auto; padding:0 24px; }
+.container h1 { margin-bottom:18px; color:#2c3e50; }
+.sub-title { font-size:14px; color:#888; font-weight:normal; margin-left:8px; }
+
+/* Data table */
+.data-table { width:100%; border-collapse:collapse; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.05); border-radius:6px; overflow:hidden; }
+.data-table th, .data-table td { padding:10px 12px; text-align:left; border-bottom:1px solid #eee; font-size:13px; }
+.data-table th { background:#f8fafb; font-weight:600; color:#555; }
+.data-table tbody tr:hover { background:#f8fafb; }
+
+/* Badge */
+.badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; }
+.badge-ok { background:#e6f7ec; color:#27ae60; }
+.badge-warn { background:#fef6e4; color:#d35400; }
+.badge-bad { background:#fdecea; color:#c0392b; }
