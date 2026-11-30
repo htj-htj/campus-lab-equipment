@@ -17,3 +17,6 @@ Thumbs.db
 # 报告截图与临时产物
 report/tmp/
 node_modules/
+
+# 本地数据库口令配置（仓库只提交 .example 模板）
+src/main/resources/db.properties
