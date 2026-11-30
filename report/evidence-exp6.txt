@@ -1,0 +1,20 @@
+﻿=== 实验六 干净 clone 部署演练证据（搭档仓库未提供，先用本项目演练） ===
+时间: 2026-11-30 22:28:50
+--- 环境 ---
+OS: Windows 11 (10.0.26200)
+JDK: 11.0.33 (Temurin)
+Maven: 3.9.16
+Tomcat: 9.0.124
+MySQL: 8.0.46
+--- 克隆（从本仓库 HEAD 干净 clone） ---
+git clone D:\javaee 5-8 .partner-rehearsal/repo2
+018d5c9 test: 增加部署验证脚本与核心业务闭环运行截图
+工作区状态: 0 个未提交变更（0 表示干净）
+--- 构建 ---
+[INFO] Building war: D:\javaee 5-8\.partner-rehearsal\repo2\target\campus-lab-equipment.war
+[INFO] BUILD SUCCESS
+[INFO] Total time:  3.912 s
+--- 部署 ---
+copy target/campus-lab-equipment.war <TOMCAT9>/webapps/campus-lab-equipment-partner.war
+--- 访问验证 ---
+{"status":"UP","app":"campus-lab-equipment","db":"UP","time":"2026-11-30T22:28:58.374179800"}

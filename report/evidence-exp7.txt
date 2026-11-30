@@ -1,0 +1,16 @@
+﻿=== 实验七 部署加固证据 ===
+时间: 2026-11-30 22:30:20
+--- 1. WAR 中不含 db.properties ---
+WEB-INF/classes/db.properties.example
+--- 2. 仓库中无 jakarta.* 引用 ---
+D:\javaee 5-8\pom.xml:15:    <!-- 统一技术基线：JavaEE8 / javax.* / Tomcat9 兼容（禁止 jakarta.* / Tomcat10+） -->
+--- 3. 环境变量注入后健康检查 ---
+{"status":"UP","app":"campus-lab-equipment","db":"UP","time":"2026-11-30T22:30:20.981771500"}
+--- 4. 一键验证脚本 ---
+验证目标: http://localhost:8082/campus-lab-equipment
+[PASS] 健康检查 /health 返回 200 且 status=UP
+       {"status":"UP","app":"campus-lab-equipment","db":"UP","time":"2026-11-30T22:30:21.375271500"}
+[PASS] 未登录访问 /equipment 被重定向到登录页
+[PASS] 登录页可访问且包含用户名/密码表单
+
+全部检查通过 (http://localhost:8082/campus-lab-equipment)

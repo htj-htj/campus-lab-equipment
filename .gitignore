@@ -14,6 +14,9 @@ Thumbs.db
 # 本地运行环境（Tomcat9 解压目录，不提交）
 .tomcat-runtime/
 
+# 实验六：干净 clone 的部署演练目录
+.partner-rehearsal/
+
 # 报告截图与临时产物
 report/tmp/
 node_modules/
