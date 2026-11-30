@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -36,6 +37,19 @@
     <c:if test="${param.msg == 'added'}">
         <div class="success-msg">设备新增成功。</div>
     </c:if>
+
+    <form class="filter-bar" method="get" action="${pageContext.request.contextPath}/equipment">
+        <input type="text" name="keyword" placeholder="按名称 / 型号 / 实验室搜索"
+               value="${fn:escapeXml(keyword)}">
+        <select name="status">
+            <option value="">全部状态</option>
+            <option value="available" ${status == 'available' ? 'selected' : ''}>可借用</option>
+            <option value="borrowed" ${status == 'borrowed' ? 'selected' : ''}>已借出</option>
+            <option value="maintenance" ${status == 'maintenance' ? 'selected' : ''}>维护中</option>
+        </select>
+        <button type="submit" class="btn-sm">筛选</button>
+        <a href="${pageContext.request.contextPath}/equipment" class="btn-link">重置</a>
+    </form>
 
     <table class="data-table">
         <thead>

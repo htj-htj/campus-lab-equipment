@@ -18,21 +18,42 @@ public class EquipmentDao {
 
     /** 查询全部设备，按 id 倒序（最新录入的排在最前）。 */
     public List<Equipment> findAll() throws SQLException {
-        Connection conn = null;
-        Statement st = null;
-        ResultSet rs = null;
-        try {
-            conn = DBUtil.getConnection();
-            st = conn.createStatement();
-            rs = st.executeQuery("SELECT id, eq_name, model, lab_name, status, purchase_date, remark " +
-                                 "FROM t_equipment ORDER BY id DESC");
-            List<Equipment> list = new ArrayList<>();
-            while (rs.next()) {
-                list.add(map(rs));
+        return search(null, null);
+    }
+
+    /**
+     * 按关键字（名称/型号/实验室）与状态筛选设备。
+     * SQL 片段固定，只把用户输入作为 PreparedStatement 参数，避免 SQL 注入。
+     */
+    public List<Equipment> search(String keyword, String status) throws SQLException {
+        StringBuilder sql = new StringBuilder(
+                "SELECT id, eq_name, model, lab_name, status, purchase_date, remark FROM t_equipment WHERE 1=1");
+        List<String> params = new ArrayList<>();
+        if (keyword != null && !keyword.trim().isEmpty()) {
+            sql.append(" AND (eq_name LIKE ? OR model LIKE ? OR lab_name LIKE ?)");
+            String like = "%" + keyword.trim() + "%";
+            params.add(like);
+            params.add(like);
+            params.add(like);
+        }
+        if (status != null && !status.trim().isEmpty()) {
+            sql.append(" AND status = ?");
+            params.add(status.trim());
+        }
+        sql.append(" ORDER BY id DESC");
+
+        try (Connection conn = DBUtil.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+            for (int i = 0; i < params.size(); i++) {
+                ps.setString(i + 1, params.get(i));
             }
-            return list;
-        } finally {
-            DBUtil.close(rs, st, conn);
+            try (ResultSet rs = ps.executeQuery()) {
+                List<Equipment> list = new ArrayList<>();
+                while (rs.next()) {
+                    list.add(map(rs));
+                }
+                return list;
+            }
         }
     }
 

@@ -35,8 +35,12 @@ public class EquipmentServlet extends HttpServlet {
             return;
         }
         try {
-            List<Equipment> list = equipmentService.listAll();
+            String keyword = req.getParameter("keyword");
+            String status = req.getParameter("status");
+            List<Equipment> list = equipmentService.search(keyword, status);
             req.setAttribute("equipmentList", list);
+            req.setAttribute("keyword", keyword);
+            req.setAttribute("status", status);
         } catch (BusinessException be) {
             req.setAttribute("error", be.getMessage());
         }
