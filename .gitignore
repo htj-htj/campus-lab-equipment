@@ -1,0 +1,19 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# 本地运行环境（Tomcat9 解压目录，不提交）
+.tomcat-runtime/
+
+# 报告截图与临时产物
+report/tmp/
+node_modules/
